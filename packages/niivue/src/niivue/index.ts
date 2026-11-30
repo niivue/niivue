@@ -6265,10 +6265,6 @@ if (perm[0] === 1 && perm[1] === 2 && perm[2] === 3) {
         }
         const scaleW = this.fontMetrics.atlas.width
         const scaleH = this.fontMetrics.atlas.height
-        // A wide distance range pads each glyph box; trim it to one texel so text height
-        // and layout track the ink (no-op for the bundled distanceRange 2 atlases).
-        const trim = Math.max(0, this.fontMetrics.atlas.distanceRange / 2 - 1)
-        const trimEm = trim / this.fontMetrics.atlas.size
         for (let i = 0; i < this.fontMetrics.glyphs.length; i++) {
             const glyph = this.fontMetrics.glyphs[i]
             const id = glyph.unicode
@@ -6283,15 +6279,15 @@ if (perm[0] === 1 && perm[1] === 2 && perm[2] === 3) {
             if (glyph.planeBounds === undefined) {
                 continue
             }
-            let l = (glyph.atlasBounds.left + trim) / scaleW
-            let b = (scaleH - glyph.atlasBounds.top + trim) / scaleH
-            let w = (glyph.atlasBounds.right - glyph.atlasBounds.left - 2 * trim) / scaleW
-            let h = (glyph.atlasBounds.top - glyph.atlasBounds.bottom - 2 * trim) / scaleH
+            let l = glyph.atlasBounds.left / scaleW
+            let b = (scaleH - glyph.atlasBounds.top) / scaleH
+            let w = (glyph.atlasBounds.right - glyph.atlasBounds.left) / scaleW
+            let h = (glyph.atlasBounds.top - glyph.atlasBounds.bottom) / scaleH
             this.fontMets.mets[id].uv_lbwh = [l, b, w, h]
-            l = glyph.planeBounds.left + trimEm
-            b = glyph.planeBounds.bottom + trimEm
-            w = glyph.planeBounds.right - glyph.planeBounds.left - 2 * trimEm
-            h = glyph.planeBounds.top - glyph.planeBounds.bottom - 2 * trimEm
+            l = glyph.planeBounds.left
+            b = glyph.planeBounds.bottom
+            w = glyph.planeBounds.right - glyph.planeBounds.left
+            h = glyph.planeBounds.top - glyph.planeBounds.bottom
             this.fontMets.mets[id].lbwh = [l, b, w, h]
         }
     }

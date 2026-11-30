@@ -90,7 +90,10 @@ export function calculateTextHeight(params: TextHeightParams): number {
         }
     }
 
-    return scale * maxH
+    // A wide distance range pads each glyph box; measure the ink plus one texel, as
+    // @niivue/uikit does (no-op for distanceRange 2 atlases). Drawing keeps the full box.
+    const trimEm = Math.max(0, fontMets.distanceRange / 2 - 1) / fontMets.size
+    return scale * Math.max(0, maxH - 2 * trimEm)
 }
 
 /**
